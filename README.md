@@ -6,7 +6,8 @@ Made for **Boot.dev Personal Project I** and **The MFG Gambler's Game Jam**.
 
 This personal project was how I started to get out of tutorial hell. I didn't write perfect code, I didn't use coding agents or any form of harness, and I only used AI when I got really stuck.
 
-You may also view the project's itch page [here](https://miguelith.itch.io/hopnt)
+You may also view the project's itch page [here](https://miguelith.itch.io/hopnt).
+
 ## Features
 - Randomized jump key after every takeoff
 - Endless obstacle dodging with increasing speed
