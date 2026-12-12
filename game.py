@@ -64,12 +64,10 @@ class Game:
         self.game_over_image = game_over_image
         self.scoreboard_image = scoreboard_image
         self.scoreboard_pos = scoreboard_image.get_frect(midtop=(SCREEN_WIDTH / 2, 8))
-        print(self.scoreboard_pos.topleft)
         self.jump_key_image = jump_key_image
         self.jump_key_pos = jump_key_image.get_frect(
             midbottom=(SCREEN_WIDTH / 2, SCREEN_HEIGHT - 8)
         )
-        print(self.jump_key_pos.topleft)
 
         # Groups
         self.updatables = pygame.sprite.Group()
