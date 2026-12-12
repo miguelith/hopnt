@@ -10,6 +10,9 @@ from config import (
     AUDIO_DIR,
     BASE_BG_COLOR,
     BGM_AUDIO_FILENAME,
+    CREDITS_FONT_COLOR,
+    CREDITS_FONT_SIZE,
+    CREDITS_POS,
     FPS,
     GAME_JUMP_KEY_FILENAME,
     GAME_OVER_FILENAME,
@@ -84,6 +87,15 @@ jump_key_image = pygame.image.load(
 ).convert_alpha()
 game_over_image = pygame.image.load(os.path.join(UI_DIR, GAME_OVER_FILENAME)).convert()
 player_jump_sound = pygame.mixer.Sound(os.path.join(AUDIO_DIR, JUMP_AUDIO_FILENAME))
+audio_credits = pygame.font.Font(None, CREDITS_FONT_SIZE).render(
+    """Audio Credits
+Music: "cute & silly rpg music pack" by chajamakesmusic (CC BY 4.0)
+SFX: "Cute & Cozy - UI SFX" by Case Portman Audio
+""",
+    False,
+    CREDITS_FONT_COLOR,
+)
+audio_credits_pos = CREDITS_POS
 
 
 # Start
@@ -166,6 +178,7 @@ async def main():
                 )
             case GameState.MENU:
                 screen.blit(game.menu_image)
+                screen.blit(audio_credits, audio_credits_pos)
             case GameState.GAME_OVER:
                 screen.blit(
                     game.game_over_image,
@@ -175,6 +188,7 @@ async def main():
                     game.score_text_surface,
                     game.score_text_surface.get_frect(midtop=SCORE_TEXT_LOC),
                 )
+                screen.blit(audio_credits, audio_credits_pos)
 
         pygame.display.flip()
 

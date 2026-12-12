@@ -21,7 +21,10 @@ JUMP_KEY_TEXT_LOC = pygame.Vector2(320, 340)
 SCORE_TEXT_LOC = pygame.Vector2(320, 32)
 
 FONT_SIZE = 24
+CREDITS_FONT_SIZE = 12
 FONT_COLOR = "black"
+CREDITS_FONT_COLOR = "white"
+CREDITS_POS = pygame.Vector2(16, 316)
 
 # Game SFX
 AUDIO_DIR = os.path.join(ASSETS, "audio")
