@@ -1,4 +1,3 @@
-import glob
 import os
 import random
 from enum import Enum
@@ -13,13 +12,9 @@ from config import (
     GRAVITY,
     JUMP_AUDIO_FILENAME,
     JUMP_KEYS,
-    OBSTACLE_DIR,
-    PARALLAX_DIR,
     PLATFORM_POSITION,
-    PLAYER_DIR,
     PLAYER_FRAME_DURATION,
     PLAYER_JUMP_STRENGTH,
-    PLAYER_RUN_PATTERN,
 )
 
 
@@ -29,21 +24,21 @@ class PlayerState(Enum):
 
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self, pos, *group):
+    def __init__(
+        self,
+        run_frames: list[pygame.Surface],
+        jump_frames: list[pygame.Surface],
+        pos,
+        jump_sound: pygame.Sound,
+        *group,
+    ):
         super().__init__()
         self.add(*group)
 
         # Animations
-        self.run_frames = [
-            pygame.image.load(frame)
-            for frame in sorted(glob.glob(os.path.join(PLAYER_DIR, PLAYER_RUN_PATTERN)))
-        ]
+        self.run_frames = run_frames
         self.rect = self.run_frames[0].get_frect(midbottom=pos)
-        self.jump_frames = [
-            pygame.image.load(frame).convert_alpha()
-            for frame in sorted(glob.glob(os.path.join(PLAYER_DIR, PLAYER_RUN_PATTERN)))
-        ]
-        self.run_frames = [f.convert_alpha() for f in self.run_frames]
+        self.jump_frames = jump_frames
         self.state = PlayerState.RUNNING
         self.frame_timer = 0
         self.frame_index = 0
@@ -95,7 +90,7 @@ class Player(pygame.sprite.Sprite):
             self.frame_timer = 0
             self.jump_audio.play()
 
-        self.vy += GRAVITY
+        self.vy += GRAVITY * dt
         if self.rect:
             self.rect.y += self.vy * dt
         if self.rect and self.rect.bottom > PLATFORM_POSITION.y:
@@ -109,10 +104,8 @@ class Player(pygame.sprite.Sprite):
 
 
 class Parallax:
-    def __init__(self, filename: str, pos: pygame.Vector2, speed: float, game):
-        self.image = pygame.image.load(
-            os.path.join(PARALLAX_DIR, filename)
-        ).convert_alpha()
+    def __init__(self, image: pygame.Surface, pos: pygame.Vector2, speed: float, game):
+        self.image = image
         self.rect1 = self.image.get_frect(topleft=pos)
         self.rect2 = self.image.get_frect(topleft=self.rect1.topright)
         self.initial_speed = speed
@@ -137,13 +130,16 @@ class Parallax:
 
 class Obstacle(pygame.sprite.Sprite):
     def __init__(
-        self, filename: str, pos: pygame.Vector2, initial_vx: float, game, *group
+        self,
+        image: pygame.Surface,
+        pos: pygame.Vector2,
+        initial_vx: float,
+        game,
+        *group,
     ):
         super().__init__()
         self.add(*group)
-        self.image = pygame.image.load(
-            os.path.join(OBSTACLE_DIR, filename)
-        ).convert_alpha()
+        self.image = image
         self.rect: pygame.FRect = self.image.get_frect(midbottom=pos)
         self.initial_vx = initial_vx
         self.vx = initial_vx

@@ -1,9 +1,10 @@
 [project]
-name = "mfg"
+name = "hopnt"
 version = "0.1.0"
-description = "Add your description here"
+description = "This harebrain forgets how to hop every time it takes off."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "pygame-ce>=2.5.8",
+    "pygbag>=0.9.3",
 ]
