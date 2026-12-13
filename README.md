@@ -30,6 +30,9 @@ chmod +x main.sh
 - uv
 - Pygbag
 
+## Art Credits
+All the art was drawn by [phanie67](https://itch.io/profile/phanie67).
+
 ## Audio Credits
 - **Music:** ["cute & silly rpg music pack"](https://chajamakesmusic.itch.io/cute-and-silly-rpg-music-pack) by [chajamakesmusic](https://chajamakesmusic.itch.io/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
 - **SFX:** ["Cute & Cozy - UI SFX (Free Pack)"](https://caseportman.itch.io/cute-cozy-ui-sfx-free-sample-pack) by [Case Portman Audio](https://caseportman.itch.io/)
